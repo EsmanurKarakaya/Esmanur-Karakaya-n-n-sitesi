@@ -1,28 +1,19 @@
-# SZÜ Sosyal Hizmet – Dosya Düzeni
+# Esmanur Karakaya – Kişisel Site
 
-## Yapı
-- `index.html` : Ana sayfa. Çift tıklayıp tarayıcıda aç.
-- `00-Genel/` : Belgeler, ders programı, akademik takvim, burs/başvurular
-- `1-Sinif` … `4-Sinif/` : Her sınıfın Güz ve Bahar dönemi klasörü
-- `90-` … `93-` : Staj, sertifika, gönüllülük, araştırma
-- `99-Arsiv/` : Biten dönemlerin eski dosyaları
+Sosyal hizmet öğrencisi Esmanur Karakaya'nın tanıtım sayfası.
 
-## Yeni ders ekleme
-1. İlgili dönem klasörüne gir (örn. `1-Sinif/Guz-Donemi/`)
-2. `_Ders-Sablonu` klasörünü kopyala
-3. Adını dersin adı yap (örn. `Sosyal-Hizmete-Giris`)
+Yayındaki adres: https://esmanurkarakaya.github.io/Esmanur-Karakaya-n-n-sitesi/
 
-Her dersin içinde: `Notlar`, `Odevler`, `Sinavlar`, `Kaynaklar`
+## Dosyalar
+- `index.html` – ana sayfa (tüm içerik ve tasarım bu dosyada)
+- `404.html` – bulunamayan sayfalar için
+- `foto.jpg` – portre fotoğrafı (henüz eklenmedi)
 
-## Dosya adlandırma önerisi
-`2026-12-04_Ders-Adi_Odev-1.pdf` (tarih önce gelirse sıralama düzgün olur)
+## Fotoğraf ekleme
+1. Fotoğrafı `foto.jpg` adıyla kaydet (dikey, yaklaşık 900 px yükseklik yeterli).
+2. GitHub'da **Add file › Upload files** ile repoya yükle.
+3. Birkaç dakika sonra sitede görünür. Fotoğraf yokken yerinde bir simge durur.
 
-## GitHub Pages'de yayınlama
-1. github.com'da yeni bir repository oluştur (örn. `sosyal-hizmet-dosyam`)
-2. Bu klasörün İÇİNDEKİLERİ (klasörün kendisini değil) repoya yükle
-   - Web: "Add file > Upload files" ile sürükle-bırak
-3. Settings > Pages > Source: "Deploy from a branch"
-4. Branch: `main`, klasör: `/ (root)` > Save
-5. 1-2 dakika sonra adres: `https://KULLANICI-ADIN.github.io/sosyal-hizmet-dosyam/`
-
-Not: Git boş klasörleri takip etmez; bu yüzden her klasörde bir `index.html` var. Yeni klasör eklersen o klasöre de `index.html` koy.
+## Metinleri değiştirme
+`index.html` dosyasını GitHub'da açıp kalem simgesine bas. Hakkımda, Eğitim hayatım,
+Projelerim ve Yetkinlikler bölümleri düz metin olarak duruyor; değiştirip **Commit changes** de.
