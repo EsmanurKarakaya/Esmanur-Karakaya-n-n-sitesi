@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
   --bg:#FFFFFF; --blush:#FBEFF2; --powder:#F4D7DF; --ink:#3A2A33; --muted:#6F5C66; --accent:#A24B67; --line:#F0DCE2; --card:#FFFFFF;
@@ -74,9 +75,40 @@ h2::after{content:"";display:block;width:2.5rem;height:3px;border-radius:2px;bac
 .skills{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
 .skills li{padding:.45rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.98rem}
 .quote{font-family:var(--serif);font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.3;max-width:44rem;margin:0}
+nav .right{display:flex;align-items:center;gap:1.25rem}
+.tema{display:grid;place-items:center;width:2.25rem;height:2.25rem;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.tema:hover{border-color:var(--accent);color:var(--accent)}
+.tema svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tema .gunes{display:none}
+:root[data-theme="dark"] .tema .gunes{display:block}
+:root[data-theme="dark"] .tema .ay{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tema .gunes{display:block}:root:not([data-theme="light"]) .tema .ay{display:none}}
+.btn{display:inline-block;padding:.65rem 1.4rem;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:500;font-size:1rem}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+button.card{display:block;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+button.card:hover{border-color:var(--accent)}
+.card .daha{display:block;margin-top:.9rem;font-size:.9rem;color:var(--accent);font-weight:500}
+dialog{width:calc(100% - 2rem);max-width:32rem;padding:1.75rem;border:1px solid var(--line);border-radius:1.25rem;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(58,42,51,.5)}
+dialog h3{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin:.75rem 0 .75rem}
+dialog p{margin:0 0 1rem;color:var(--muted)}
+dialog .kapat{float:right;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:ac .25s ease both}@keyframes ac{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+details.f{border-bottom:1px solid var(--line);padding-bottom:1rem}
+details.f summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none;font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--accent)}
+details.f summary::-webkit-details-marker{display:none}
+details.f summary::after{content:"+";font-size:1.4rem;line-height:1}
+details.f[open] summary::after{content:"\2212"}
+details.f p{margin:.6rem 0 0}
+.iletisim{list-style:none;margin:0 0 1.75rem;padding:0;display:grid;gap:.6rem}
+.iletisim a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--powder)}
+.iletisim a:hover{border-bottom-color:var(--accent)}
+.iletisim span{display:inline-block;min-width:5.5rem;color:var(--muted)}
 footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 @media (max-width:780px){.hero{grid-template-columns:1fr}.photo{order:-1;width:min(78%,17rem);margin-bottom:1rem}.grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr}nav ul{gap:1rem}}
-@media (max-width:520px){nav ul li:nth-child(n+4){display:none}}
+@media (max-width:520px){nav ul li:nth-child(n+4):not(:last-child){display:none}}
 @media (prefers-reduced-motion:no-preference){.hero h1,.hero p{animation:in .9s ease both}.hero p{animation-delay:.15s}@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 </style>
 </head>
@@ -84,18 +116,27 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
 <div class="wrap">
   <nav>
     <a class="mark" href="#top">Esmanur Karakaya</a>
+    <div class="right">
     <ul>
       <li><a href="#hakkimda">Hakkımda</a></li>
       <li><a href="#egitim">Eğitim hayatım</a></li>
+      <li><a href="#gonulluluk">Gönüllülük</a></li>
       <li><a href="#projeler">Projelerim</a></li>
       <li><a href="#yetkinlikler">Yetkinlikler</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
     </ul>
+    <button class="tema" id="tema" type="button" aria-label="Temayı değiştir" title="Açık / koyu tema">
+      <svg class="ay" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="gunes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    </div>
   </nav>
 
   <header class="hero" id="top">
     <div>
       <h1>Esmanur<br>Karakaya</h1>
       <p><strong>Sosyal hizmet öğrencisi.</strong> İnsanların hikâyesini dinlemeyi, güçlü yanlarını görmeyi ve birlikte çözüm üretmeyi önemsiyorum.</p>
+      <div class="cta"><a class="btn" href="ozgecmis.pdf" download>Özgeçmişimi indir</a><a class="btn alt" href="#iletisim">İletişime geç</a></div>
     </div>
     <div class="photo">
       <div class="frame">
@@ -136,22 +177,38 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
     </ol>
   </section>
 
+  <section id="gonulluluk" class="grid">
+    <h2>Gönüllülük ve deneyim</h2>
+    <ol class="timeline">
+      <li>
+        <time>Gönüllülük</time>
+        <h3>Kuşaklar arası buluşma gönüllüsü</h3>
+        <p>Yaşlı bireylerle gençlerin bir araya geldiği etkinliklerin planlanmasında ve yürütülmesinde görev aldım.</p>
+      </li>
+      <li>
+        <time>Gözlem ve uygulama</time>
+        <h3>Kurum ziyaretleri</h3>
+        <p>Sosyal hizmet kurumlarında hizmetin nasıl işlediğini gözlemledim; görüşme ve yönlendirme süreçlerini yakından gördüm.</p>
+      </li>
+    </ol>
+  </section>
+
   <section id="projeler" class="grid">
     <h2>Projelerim</h2>
     <div class="projects">
-      <article class="card"><h3>Çocuk hakları farkındalık çalışması</h3><p>Çocukların haklarını anlatan, yaşa uygun etkinlik ve bilgilendirme materyalleri hazırlama çalışması.</p><span class="tag">Çocuk ve aile</span></article>
-      <article class="card"><h3>Mahalle ihtiyaç analizi</h3><p>Bir mahalledeki ihtiyaçları görüşme ve gözlemle belirleyip çözüm önerileri sunan saha çalışması.</p><span class="tag">Toplum temelli çalışma</span></article>
-      <article class="card"><h3>Yaşlılarla kuşaklar arası buluşma</h3><p>Yaşlı bireyler ve gençleri bir araya getirerek sosyal bağı güçlendirmeyi amaçlayan gönüllülük projesi.</p><span class="tag">Gönüllülük</span></article>
-      <article class="card"><h3>Sosyal hizmet kaynak rehberi</h3><p>Başvurulabilecek kurum ve destekleri sade bir dille anlatan yönlendirme rehberi.</p><span class="tag">Bilgilendirme</span></article>
+      <button type="button" class="card" data-baslik="Çocuk hakları farkındalık çalışması" data-detay="Çocuk hakları sözleşmesindeki temel hakları, yaş gruplarına uygun oyun ve etkinliklerle anlatmayı hedefledim. Hazırladığım materyaller çocukların kendi haklarını tanımasına ve yardım isteyebileceği yetişkinleri bilmesine odaklanıyor." data-bilgi="Hedef kitle: ilkokul çağındaki çocuklar. Çıktı: etkinlik kartları ve bilgilendirme broşürü." data-etiket="Çocuk ve aile"><h3>Çocuk hakları farkındalık çalışması</h3><p>Çocukların haklarını anlatan, yaşa uygun etkinlik ve bilgilendirme materyalleri hazırlama çalışması.</p><span class="tag">Çocuk ve aile</span><span class="daha">Ayrıntıları gör</span></button>
+      <button type="button" class="card" data-baslik="Mahalle ihtiyaç analizi" data-detay="Bir mahallede hane ziyaretleri, görüşmeler ve gözlemlerle ihtiyaçları belirledim. Bulguları öncelik sırasına koyup, kurumlarla ve mahalle sakinleriyle çalışarak uygulanabilir öneriler hazırladım." data-bilgi="Yöntem: görüşme ve saha gözlemi. Çıktı: ihtiyaç raporu ve çözüm önerileri." data-etiket="Toplum temelli çalışma"><h3>Mahalle ihtiyaç analizi</h3><p>Bir mahalledeki ihtiyaçları görüşme ve gözlemle belirleyip çözüm önerileri sunan saha çalışması.</p><span class="tag">Toplum temelli çalışma</span><span class="daha">Ayrıntıları gör</span></button>
+      <button type="button" class="card" data-baslik="Yaşlılarla kuşaklar arası buluşma" data-detay="Yaşlı bireyleri ve gençleri ortak etkinliklerde buluşturan gönüllülük projesi. Sohbet, el sanatları ve anı paylaşımı üzerinden hem yalnızlık hissini azaltmayı hem de kuşaklar arası anlayışı güçlendirmeyi amaçladım." data-bilgi="Rol: gönüllü ve etkinlik koordinasyonu. Çıktı: düzenli buluşma programı." data-etiket="Gönüllülük"><h3>Yaşlılarla kuşaklar arası buluşma</h3><p>Yaşlı bireyler ve gençleri bir araya getirerek sosyal bağı güçlendirmeyi amaçlayan gönüllülük projesi.</p><span class="tag">Gönüllülük</span><span class="daha">Ayrıntıları gör</span></button>
+      <button type="button" class="card" data-baslik="Sosyal hizmet kaynak rehberi" data-detay="Başvurulabilecek kurumları, destekleri ve başvuru adımlarını sade bir dille bir araya getiren rehber. Amacı, ihtiyacı olan kişinin nereye ve nasıl başvuracağını karmaşık bir dil olmadan görebilmesi." data-bilgi="Hedef kitle: destek arayan bireyler ve aileler. Çıktı: yönlendirme rehberi." data-etiket="Bilgilendirme"><h3>Sosyal hizmet kaynak rehberi</h3><p>Başvurulabilecek kurum ve destekleri sade bir dille anlatan yönlendirme rehberi.</p><span class="tag">Bilgilendirme</span><span class="daha">Ayrıntıları gör</span></button>
     </div>
   </section>
 
   <section class="grid" id="alanlar">
     <h2>İlgi alanları</h2>
     <div class="fields">
-      <div><h3>Çocuk ve aile</h3><p>Çocukların güvenli ve destekleyici ortamlarda büyümesi, ailelerin güçlendirilmesi.</p></div>
-      <div><h3>Toplum temelli çalışma</h3><p>Mahalle ve topluluk düzeyinde dayanışmayı artıran, yerel ihtiyaçlardan doğan projeler.</p></div>
-      <div><h3>Dezavantajlı gruplar</h3><p>Yaşlılar, engelliler, göçmenler ve kadınlar için hak temelli, eşit erişimi gözeten hizmetler.</p></div>
+      <details class="f"><summary>Çocuk ve aile</summary><p>Çocukların güvenli ve destekleyici ortamlarda büyümesi, ailelerin güçlendirilmesi.</p></details>
+      <details class="f"><summary>Toplum temelli çalışma</summary><p>Mahalle ve topluluk düzeyinde dayanışmayı artıran, yerel ihtiyaçlardan doğan projeler.</p></details>
+      <details class="f"><summary>Dezavantajlı gruplar</summary><p>Yaşlılar, engelliler, göçmenler ve kadınlar için hak temelli, eşit erişimi gözeten hizmetler.</p></details>
     </div>
   </section>
 
@@ -168,9 +225,45 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
     <p class="quote">Her insanın kendi hayatının uzmanı olduğuna inanıyorum; benim işim ona yol arkadaşlığı etmek.</p>
   </section>
 
+  <section class="grid" id="iletisim">
+    <h2>İletişim</h2>
+    <div>
+      <ul class="iletisim">
+        <li><span>E-posta</span><a href="mailto:ornek@eposta.com">ornek@eposta.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/kullanici-adin" target="_blank" rel="noopener">linkedin.com/in/kullanici-adin</a></li>
+        <li><span>GitHub</span><a href="https://github.com/EsmanurKarakaya" target="_blank" rel="noopener">github.com/EsmanurKarakaya</a></li>
+      </ul>
+      <a class="btn" href="ozgecmis.pdf" download>Özgeçmişimi indir</a>
+    </div>
+  </section>
+
   <footer>© <span id="yil">2026</span> Esmanur Karakaya</footer>
 </div>
 
-<script>document.getElementById('yil').textContent=new Date().getFullYear();</script>
+<dialog id="pencere" aria-labelledby="pb">
+  <button class="kapat" type="button" aria-label="Kapat">×</button>
+  <span class="tag" id="pe"></span>
+  <h3 id="pb"></h3>
+  <p id="pd"></p>
+  <p id="pi"></p>
+</dialog>
+
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('tema');
+  function simdi(){return r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+  b.addEventListener('click',function(){var n=simdi()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('tema',n)}catch(e){}});
+  var d=document.getElementById('pencere');
+  document.querySelectorAll('button.card').forEach(function(c){c.addEventListener('click',function(){
+    document.getElementById('pb').textContent=c.dataset.baslik;
+    document.getElementById('pd').textContent=c.dataset.detay;
+    document.getElementById('pi').textContent=c.dataset.bilgi;
+    document.getElementById('pe').textContent=c.dataset.etiket;
+    d.showModal();
+  })});
+  d.querySelector('.kapat').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+document.getElementById('yil').textContent=new Date().getFullYear();</script>
 </body>
 </html>
